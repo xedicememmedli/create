@@ -1,0 +1,56 @@
+﻿@using front_to_back_code.Models
+@model Category
+
+<style>
+    .product-card {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+    .product-img {
+        height: 220px;
+        object-fit: cover;
+    }
+</style>
+
+<div class="container">
+    <h2 class="mb-4 text-center">@Model.Title</h2>
+
+    <div class="row">
+        @foreach (var product in Model.Products)
+        {
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card product-card h-100 shadow-sm">
+
+                    <!-- PRODUCT IMAGE -->
+                    <img src="~/Admin/img/@product.Image"
+                         class="card-img-top product-img"
+                         alt="@product.Title" />
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">
+                            @product.Title
+                        </h5>
+
+                        <p class="text-success fw-bold fs-5 mb-3">
+                            @product.Price ₼
+                        </p>
+
+                        <a asp-controller="Product"
+                           asp-action="Detail"
+                           asp-route-id="@product.Id"
+                           class="btn btn-success btn-sm px-4">
+                            Detail
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

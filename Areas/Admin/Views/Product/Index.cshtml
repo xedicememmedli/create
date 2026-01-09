@@ -1,0 +1,70 @@
+﻿@using front_to_back_code.Areas.Admin.ViewModels.Product
+@using front_to_back_code.Models
+@model List<GetProductVM>
+<!-- Begin Page Content -->
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <h1 class="h3 mb-2 text-gray-800">Tables</h1>
+    <p class="mb-4">
+        DataTables is a third party plugin that is used to generate the demo table below.
+        For more information about DataTables, please visit the <a target="_blank"
+                                                                   href="https://datatables.net">official DataTables documentation</a>.
+    </p>
+
+    <!-- DataTales Example -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">DataTables Example</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <!-- Add Button -->
+                <a asp-controller="product" asp-action="create" class="btn btn-success mb-3">Add Product</a>
+
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Title</th>
+                            <th>Image</th>
+                            <th>Price</th>
+                            <th>Discount</th>
+                            <th>Category</th>
+                            <th>Actions</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (GetProductVM getProductVM in Model)
+                        {
+                            <tr>
+                                <td>@getProductVM.Id</td>
+                                <td>@getProductVM.Title</td>
+                                <td>@getProductVM.Price</td>
+                                <td>@getProductVM.Discount</td>
+                                <td>@getProductVM.Category.Title</td>
+
+                                <td><img src="~/admin/img//@getProductVM.Image" alt="" style="width:80px; height:80px; object-fit:cover;"></td>
+
+                                <td>
+                                    <a asp-action="update" asp-route-id="@getProductVM.Id" class="btn btn-secondary">Update</a>
+                                    <a asp-action="delete" asp-route-id="@getProductVM.Id" class="btn btn-danger">Delete</a>
+                                    <a asp-action="detail" asp-route-id="@getProductVM.Id" class="btn btn-primary">Detail</a>
+                                </td>
+                            </tr>
+                        }
+
+
+
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- /.container-fluid -->
